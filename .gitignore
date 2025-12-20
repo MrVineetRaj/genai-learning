@@ -3,3 +3,5 @@ venv
 .vscode
 src/
 qdrant_storage/
+
+__pycache__

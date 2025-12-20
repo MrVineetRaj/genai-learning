@@ -21,7 +21,7 @@ embedding_model = OpenAIEmbeddings(
 vector_db = QdrantVectorStore.from_existing_collection(
     embedding=embedding_model,
     url=f'http://localhost:6333',
-    api_key=os.environ("QDRANT_API_KEY"),
+    api_key=os.environ["QDRANT_API_KEY"],
     collection_name="learning_genai"
 )
 
