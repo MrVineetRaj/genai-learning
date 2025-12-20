@@ -1,0 +1,21 @@
+name: genai-learning
+
+services:
+
+  # For Rag 
+  vector-db:
+    image: qdrant/qdrant:v1.16
+    container_name: genai-qdrant
+    ports:
+      - 6333:6333
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__API_KEY: "your_secret_api_key_here"
+
+  # for async queue worker setup
+
+  valkey:
+    image: valkey/valkey
+    ports:
+      - 6379:6379
