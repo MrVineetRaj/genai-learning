@@ -1,0 +1,12 @@
+name: genai-learning
+
+services:
+  vector-db:
+    image: qdrant/qdrant:v1.16
+    container_name: genai-qdrant
+    ports:
+      - 6333:6333
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__API_KEY: "your_secret_api_key_here"
